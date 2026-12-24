@@ -32,10 +32,10 @@ public class Main {
                 ));
         var option = -1;
         while (true){
-            System.out.println("escolha uma das opcoes abaixo:");
+            System.out.println("escolha uma das opções abaixo:");
             System.out.println("1 - iniciar novo jogo");
-            System.out.println("2 - colocar um novo numero ");
-            System.out.println("3 - remover um numero");
+            System.out.println("2 - colocar um novo número ");
+            System.out.println("3 - remover um número");
             System.out.println("4 - visualizar jogo atual");
             System.out.println("5 - verificar status do jogo");
             System.out.println("6 - limpar jogo");
@@ -53,7 +53,7 @@ public class Main {
                 case 6 -> clearGame();
                 case 7 -> finishGame();
                 case 8 -> System.exit(0);
-                    default -> System.out.println("opcao invalida");
+                    default -> System.out.println("opção invalida");
             }
 
 
@@ -81,22 +81,22 @@ public class Main {
         }
     }
     board = new Board(spaces);
-        System.out.println("o jogo esta pronto para comecar");
+        System.out.println("o jogo esta pronto para começar");
     }
 
     private static void inputNumber() {
         if (isNull(board)){
-            System.out.println("o jogo nao foi iniciado");
+            System.out.println("o jogo não foi iniciado");
             return;
         }
-        System.out.println("informe a coluna que o numero sera inserido");
+        System.out.println("informe a coluna que o número será inserido");
         var col = runUntilGetValidNumber(0,8);
-        System.out.println("informe a linha que o numero sera inserido");
+        System.out.println("informe a linha que o número será inserido");
         var row = runUntilGetValidNumber(0,8);
-        System.out.printf("informe o numero que ira entrar na posicao [%s,%s]\n",col,row);
+        System.out.printf("informe o número que irá entrar na posição [%s,%s]\n",col,row);
         var value = runUntilGetValidNumber(1,9);
         if (!board.changeValue(col,row,value)){
-            System.out.printf("a posicao [%s,%s] tem um valor fixo\n",col,row);
+            System.out.printf("a posição [%s,%s] tem um valor fixo\n",col,row);
         }
 
 
@@ -104,22 +104,22 @@ public class Main {
 
     private static void removeNumber() {
         if (isNull(board)){
-            System.out.println("o jogo nao foi iniciado");
+            System.out.println("o jogo não foi iniciado");
             return;
         }
-        System.out.println("informe a coluna que o numero sera inserido");
+        System.out.println("informe a coluna que o número será removido");
         var col = runUntilGetValidNumber(0,8);
-        System.out.println("informe a linha que o numero sera inserido");
+        System.out.println("informe a linha que o número será removido");
         var row = runUntilGetValidNumber(0,8);
         if (!board.clearValue(col,row)){
-            System.out.printf("a posicao [%s,%s] tem um valor fixo\n",col,row);
+            System.out.printf("a posição [%s,%s] tem um valor fixo\n",col,row);
         }
     }
 
 
     private static void showCurrentGame() {
         if (isNull(board)){
-            System.out.println("o jogo nao foi iniciado");
+            System.out.println("o jogo não foi iniciado");
             return;
         }
 
@@ -137,26 +137,26 @@ public class Main {
 
     private static void showGameStatus() {
         if (isNull(board)){
-            System.out.println("o jogo nao foi iniciado");
+            System.out.println("o jogo não foi iniciado");
             return;
         }
         System.out.printf("o jogo atualmente se encontra no seguinte status: %s \n", board.getStatus().getLabel());
         if (board.hasErrors()){
             System.out.println("o jogo contem erros");
         }else{
-            System.out.println("o jogo nao contem erros");
+            System.out.println("o jogo não contem erros");
         }
     }
 
     private static void clearGame() {
         if (isNull(board)){
-            System.out.println("o jogo nao foi iniciado");
+            System.out.println("o jogo não foi iniciado");
             return;
         }
         System.out.println("tem certeza que quer fazer isso?");
         var confirm = scanner.next();
-        while (!confirm.equalsIgnoreCase("sim") && !confirm.equalsIgnoreCase("nao")){
-            System.out.println("digite sim ou nao");
+        while (!confirm.equalsIgnoreCase("sim") && !confirm.equalsIgnoreCase("não")){
+            System.out.println("digite sim ou não");
             confirm = scanner.next();
             if (confirm.equalsIgnoreCase("sim")){
                 board.reset();
@@ -166,17 +166,17 @@ public class Main {
 
     private static void finishGame() {
         if (isNull(board)){
-            System.out.println("o jogo nao foi iniciado");
+            System.out.println("o jogo não foi iniciado");
             return;
         }
         if (board.gameIsFinished()){
-            System.out.println("parabems voce concluiu o jogo");
+            System.out.println("parabéns você concluiu o jogo");
             showCurrentGame();
             board = null;
         }else if (board.hasErrors()){
-            System.out.println("seu jogo contem erros");
+            System.out.println("seu jogo contém erros");
         }else{
-            System.out.println("voce ainda nao terminou o jogo");
+            System.out.println("você ainda não terminou o jogo");
         }
 
     }
@@ -186,7 +186,7 @@ public class Main {
 private static int runUntilGetValidNumber(final int min, final int max){
         var current = scanner.nextInt();
         while (current < min ||current > max){
-            System.out.printf("informe um valor entre %s e s\n", min, max);
+            System.out.printf("informe um valor entre %s e %s\n", min, max);
             current = scanner.nextInt();
         }
         return current;
